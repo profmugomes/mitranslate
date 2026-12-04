@@ -36,7 +36,7 @@ func showAbout(a fyne.App) {
 	lblDesenvolvedor2 := widget.NewLabel("Murilo Gomes")
 
 	flow.AddColumn(lblDesenvolvedor1, lblDesenvolvedor2)
-	flow.SetResize(lblDesenvolvedor1, fyne.NewSize(142,0))
+	flow.Resize(lblDesenvolvedor1, 142, 0)
 	lblSite1 := widget.NewLabel("Site:")
 	lblSite1.TextStyle = fyne.TextStyle{Bold: true}
 
@@ -44,7 +44,7 @@ func showAbout(a fyne.App) {
 	lblSite2 := widget.NewHyperlink("https://www.profmugomes.com.br", sURL)
 
 	flow.AddColumn(lblSite1, lblSite2)
-	flow.SetResize(lblSite1, fyne.NewSize(34,0))
+	flow.Resize(lblSite1, 34, 0)
 	
 	lblCopyright1 := widget.NewLabel("Copyright (C) 2024-2026 Murilo Gomes <profmugomes.com.br>")
 	lblCopyright1.TextStyle = fyne.TextStyle{Bold: true}
@@ -56,7 +56,7 @@ func showAbout(a fyne.App) {
 	lblLicense2 := widget.NewLabel("GPL-2.0-only")
 
 	flow.AddColumn(lblLicense1, lblLicense2)
-	flow.SetResize(lblLicense1, fyne.NewSize(62,0))
+	flow.Resize(lblLicense1, 62, 0)
 
 	txtLicense := widget.NewRichTextFromMarkdown(`
 	MiTranslate is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, only version 2 of the License.
@@ -68,7 +68,7 @@ func showAbout(a fyne.App) {
 	vBoxLicense := container.NewVScroll(txtLicense)
 
 	flow.AddRow(vBoxLicense)
-	flow.SetResize(vBoxLicense, fyne.NewSize(w.Canvas().Size().Width, 257))
+	flow.Resize(vBoxLicense, w.Canvas().Size().Width, 257)
 
 	w.SetContent(flow.Container)
 	w.Show()

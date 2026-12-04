@@ -83,8 +83,8 @@ func main() {
 
 	flow.AddColumn(txtIdioma, txtTraduzirPara)
 
-	flow.SetResize(txtIdioma, fyne.NewSize(392, 200))
-	flow.SetResize(txtTraduzirPara, fyne.NewSize(400, 200))
+	flow.Resize(txtIdioma, 392, 200)
+	flow.Resize(txtTraduzirPara, 400, 200)
 
 	btnTraduzir := widget.NewButton(c.T("Translate"), func() {
 		sIdioma := strings.Split(cboIdioma.Selected, "-")
