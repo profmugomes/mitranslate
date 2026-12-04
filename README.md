@@ -1,6 +1,6 @@
 # MiTranslate
 
-It is software for translating texts, listening to words and phrases and getting the meaning of words through the translate-shell.
+It is software for translating texts.
 
 ## Information
 
