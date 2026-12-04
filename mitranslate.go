@@ -16,6 +16,8 @@ import (
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
 
+	"github.com/profmugomes/mgdialogbox/v3"
+	"github.com/profmugomes/mgsettings/v5"
 	"github.com/profmugomes/mgsmartflow/v3"
 
 	c "profmugomes/mitranslate/controls"
@@ -23,44 +25,56 @@ import (
 
 const VERSION_APP string = "5.0.0"
 
+var a fyne.App
+
 func main() {
 	c.LoadTranslations()
+	
+	cfg, err := mgsettings.Load("mitranslate", true)
+	if err !=nil {
+		log.Fatal(err)
+	}
 
 	sIcon := fyne.NewStaticResource("mitranslate.png", resourceAppIconPngData)
 	
-	app := app.NewWithID("br.com.profmugomes.mitranslate")
-	app.SetIcon(sIcon)
+	a = app.NewWithID("br.com.profmugomes.mitranslate")
+	a.SetIcon(sIcon)
 
-	window := app.NewWindow("MiTranslate")
-	window.SetFixedSize(true)
-	window.CenterOnScreen()
-	window.Resize(fyne.NewSize(800, 374))
+	w := a.NewWindow("MiTranslate")
+	w.SetFixedSize(true)
+	w.CenterOnScreen()
+	w.Resize(fyne.NewSize(800, 374))
 
 	mnuAbout := fyne.NewMenu(c.T("About"),
 		fyne.NewMenuItem(c.T("Check Update"), func() {
 			url, _ := url.Parse("https://github.com/profmugomes/mitranslate/releases")
-			app.OpenURL(url)
+			a.OpenURL(url)
 		}),
 		fyne.NewMenuItemSeparator(),
 		fyne.NewMenuItem(c.T("Support MiTranslate"), func() {
 			url, _ := url.Parse("https://github.com/sponsors/profmugomes")
-			app.OpenURL(url)
+			a.OpenURL(url)
 		}),
 		fyne.NewMenuItemSeparator(),
 		fyne.NewMenuItem(c.T("About MiTranslate"), func() {
-			showAbout(app)
+			showAbout()
 		}),
 	)
 
-	window.SetMainMenu(fyne.NewMainMenu(mnuAbout))
+	w.SetMainMenu(fyne.NewMainMenu(mnuAbout))
 
 	flow := mgsmartflow.New()
 
 	lblIdioma := widget.NewLabel(c.T("Language"))
 	lblIdioma.TextStyle = fyne.TextStyle{Bold: true}
-	cboIdioma := widget.NewSelect(listIdiomas, nil)
+	cboIdioma := widget.NewSelect(listIdiomas, func(data string) {
+		cfg.SetString("idioma", data)
+		if err := cfg.Save(); err != nil {
+			mgdialogbox.NewAlert(a, "MiTranslate", c.T("Unable to save the language setting."), true, c.T("Continue"), nil)
+		}
+	})
 	cboIdioma.PlaceHolder = " "
-	cboIdioma.SetSelected("pt-BR-Portuguese (Brazilian)")
+	cboIdioma.SetSelected(cfg.GetString("idioma", "en-English"))
 
 	txtIdioma := widget.NewEntry()
 	txtIdioma.MultiLine = true
@@ -68,19 +82,24 @@ func main() {
 
 	lblTraduzirPara := widget.NewLabel(c.T("Translate to"))
 	lblTraduzirPara.TextStyle = fyne.TextStyle{Bold: true}
-	cboTraduzirPara := widget.NewSelect(listIdiomas, nil)
+	cboTraduzirPara := widget.NewSelect(listIdiomas, func(data string) {
+		cfg.SetString("traduzirpara", data)
+		if err := cfg.Save(); err != nil {
+			mgdialogbox.NewAlert(a, "MiTranslate", c.T("Unable to save the language setting."), true, c.T("Continue"), nil)
+		}
+	})
 	cboTraduzirPara.PlaceHolder = " "
-	cboTraduzirPara.SetSelected("en-English")
+	cboTraduzirPara.SetSelected(cfg.GetString("traduzirpara", "pt-BR-Portuguese (Brazilian)"))
 
 	txtTraduzirPara := widget.NewEntry()
 	txtTraduzirPara.MultiLine = true
 	txtTraduzirPara.Wrapping = fyne.TextWrapBreak
-
+	
 	flow.AddColumn(
 		container.NewVBox(lblIdioma, cboIdioma),
 		container.NewVBox(lblTraduzirPara, cboTraduzirPara),
 	)
-
+	
 	flow.AddColumn(txtIdioma, txtTraduzirPara)
 
 	flow.Resize(txtIdioma, 392, 200)
@@ -123,6 +142,6 @@ func main() {
 
 	flow.AddColumn(btnTraduzir, btnAlternar)
 
-	window.SetContent(flow.Container)
-	window.ShowAndRun()
+	w.SetContent(flow.Container)
+	w.ShowAndRun()
 }
