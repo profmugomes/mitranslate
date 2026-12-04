@@ -19,9 +19,11 @@ func LoadTranslations() {
 		mglang.Set("Translate to", "Traduzir para")
 		mglang.Set("Translate", "Traduzir")
 		mglang.Set("Switch", "Alternar")
+		mglang.Set("Continue", "Continuar")
+		mglang.Set("Unable to save the language setting.", "Não foi possível salvar a configuração do idioma.")
 	}
 }
 
-func T(key string, args ...interface{}) string {
+func T(key string, args ...any) string {
 	return mglang.T(key, args...)
 }
