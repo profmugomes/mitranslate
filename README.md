@@ -4,30 +4,21 @@ It is software for translating texts, listening to words and phrases and getting
 
 ## Information
 
- - [Repository MiTranslate](https://github.com/profmugomes/mitranslate)
+- [Repository MiTranslate](https://github.com/profmugomes/mitranslate)
 
 ## System Requirement
 
 ### Linux
 
 - Ubuntu 26.04 or higher
-- translate-shell
-
-## 👤 Autor
-
-**Murilo Gomes**
-
-🔗 [https://www.profmugomes.com.br](https://www.profmugomes.com.br)
-
-📺 [https://youtube.com/@profmugomes](https://youtube.com/@profmugomes)
-
----
+- Graphics: GPU with OpenGL support (required for 3D acceleration)
+- Depends: translate-shell
 
 ## License
 
 The MiTranslate is provided under:
 
-[SPDX-License-Identifier: GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html)
+[SPDX-License-Identifier: GPL-2.0-only](https://github.com/profmugomes/mitranslate/blob/main/LICENSE)
 
 Beign under the terms of the GNU General Public License version 2 only.
 
