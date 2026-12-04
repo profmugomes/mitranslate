@@ -17,7 +17,7 @@ import (
 	"github.com/profmugomes/mgsmartflow/v3"
 )
 
-func showAbout(a fyne.App) {
+func showAbout() {
 	w := a.NewWindow("Sobre")
 	w.Resize(fyne.NewSize(597, 470))
 	w.CenterOnScreen()
